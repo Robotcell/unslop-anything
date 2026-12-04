@@ -178,6 +178,7 @@ const hostile = [
   ["entrance-everywhere", "js", repeat("<a v-motion :initial=x ", 200000)],
   ["reduced-motion", "css", repeat("a ", 300000)],
   ["decorative-blob", "css", repeat("a ", 300000)],
+  ["decorative-pulse", "css", repeat("a ", 100000)],
   ["placeholder-label", "web", repeat("<mat-form-field>", 200000)],
   ["placeholder-label", "js", repeat("<FormItem>", 200000)],
   ["fixed-text-size", "swift", repeat(".dynamicTypeSize((", 200000)],
