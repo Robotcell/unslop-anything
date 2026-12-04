@@ -3247,8 +3247,10 @@ const rules = [
       }
       // Plain CSS (#383): a rule whose animation loops forever on a decorative
       // keyframe name. Spinners and loaders are left alone. Guards do not matter here.
+      // The lookbehind keeps a match from starting mid-rule, so a long line with no
+      // braces is read once instead of once per character (#609).
       for (const sheet of stylesheets(code, stack)) {
-        for (const m of matches(/[^{};]*\{([^{}]*)\}/, sheet.text)) {
+        for (const m of matches(/(?<![^{};])[^{};]*\{([^{}]*)\}/, sheet.text)) {
           const body = m[1];
           const selector = m[0].slice(0, m[0].indexOf("{"));
           if (!hasDecorativeLoop(selector, body)) continue;

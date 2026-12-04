@@ -1512,6 +1512,18 @@ test("gradient-text flags Flutter text painted with a gradient shader (issue #14
   assert.ok(Date.now() - wideStart < 200, `took ${Date.now() - wideStart} ms`);
 });
 
+test("decorative-pulse reads a long stylesheet line with no braces in linear time (issue #609)", () => {
+  const pulse = rules.find((r) => r.id === "decorative-pulse");
+  const find = (code) => pulse.find({ code: blankComments(code, "css"), stack: "css", file: "a.css" });
+  const started = Date.now();
+  assert.deepStrictEqual(find("a ".repeat(50000)), []);
+  assert.ok(Date.now() - started < 500, `took ${Date.now() - started} ms`);
+  // Real pulsing rules are still flagged, with or without a preceding rule.
+  const rule = ".dot { animation: pulse 2s infinite; }\n@keyframes pulse { 0% { opacity: 1; } 50% { opacity: .5; } }\n";
+  assert.strictEqual(find(rule).length, 1);
+  assert.strictEqual(find(`a { color: red; }\n${rule}`).length, 1);
+});
+
 test("0xRRGGBB colors are read alongside 0xFFRRGGBB", () => {
   // Issue #42: the common Swift form Color(hex: 0x7C3AED) was missed.
   const shadow = 'Text("x").shadow(color: Color(hex: 0x7C3AED), radius: 20)\n';
